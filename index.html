@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RobeHaus – Gaming x Robes</title>
+  <meta name="description" content="RobeHaus is a living landing page blending gaming culture and high-end comfort. Watch clips, hang with us, and shop the robes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0b0e;           /* page background */
+      --card: #121218;        /* card background */
+      --muted: #7a7a8c;       /* muted text */
+      --text: #ffffff;        /* main text */
+      --line: #1f1f2a;        /* borders */
+      --brand: #8cf0ff;       /* electric accent */
+      --brand-2: #9b8cff;     /* second accent */
+      --success: #9afac9;     /* success */
+      --danger: #ff9ba6;      /* danger */
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-1: 0 1px 0 rgba(255,255,255,0.06) inset, 0 10px 30px rgba(0,0,0,0.35);
+      --shadow-2: 0 1px 0 rgba(255,255,255,0.07) inset, 0 20px 60px rgba(0,0,0,0.45);
+      --maxw: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body{
+      margin:0; background: radial-gradient(1200px 600px at 70% -10%, rgba(140,240,255,0.12), transparent 60%),
+      radial-gradient(1200px 600px at 20% 110%, rgba(155,140,255,0.12), transparent 60%), var(--bg);
+      color: var(--text); font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5; letter-spacing: 0.01em; 
+    }
+
+    /* Layout */
+    .container{ max-width: var(--maxw); margin-inline: auto; padding: 0 24px; }
+    .grid{ display:grid; gap:24px; }
+
+    /* Header */
+    header{
+      position: sticky; top:0; z-index: 50; backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(11,11,14,0.85), rgba(11,11,14,0.55));
+      border-bottom: 1px solid var(--line);
+    }
+    .nav{ display:flex; align-items:center; justify-content:space-between; padding:16px 0; }
+    .brand{ display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--text); }
+    .logo{
+      width:40px; height:40px; border-radius:12px; background:
+        linear-gradient(145deg, var(--brand), var(--brand-2));
+      display:grid; place-items:center; box-shadow: var(--shadow-1);
+      font-weight:800; color:#0b0b0e; letter-spacing:0.5px;
+    }
+    .navlinks{ display:flex; gap:20px; align-items:center; }
+    .navlinks a{ color:var(--muted); text-decoration:none; font-weight:600; }
+    .navlinks a:hover{ color:var(--text); }
+    .cta{ background: linear-gradient(135deg, var(--brand), var(--brand-2)); color:#0b0b0e; padding:10px 14px; border-radius:12px; font-weight:800; text-decoration:none; box-shadow: var(--shadow-1); }
+
+    /* Hero */
+    .hero{ padding: 64px 0 32px; }
+    .hero-wrap{ display:grid; gap:28px; grid-template-columns: 1.2fr 1fr; align-items:center; }
+    .eyebrow{ color: var(--brand); font-weight:800; letter-spacing:0.12em; text-transform:uppercase; font-size:12px; }
+    h1{ font-family: "Space Grotesk", Inter, sans-serif; font-size: clamp(34px, 6vw, 64px); line-height:1.03; margin:6px 0 12px; }
+    .lead{ color:#d6d6e0; font-size: clamp(15px, 1.6vw, 18px); }
+    .herostats{ display:flex; gap:18px; flex-wrap:wrap; margin-top:18px; }
+    .chip{ padding:10px 14px; border:1px solid var(--line); border-radius:999px; color:var(--muted); background:rgba(255,255,255,0.02); backdrop-filter: blur(4px); }
+    .hero-card{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0)); border:1px solid var(--line); border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-2); }
+    .video-hero{ aspect-ratio: 16/10; width: 100%; display:block; border-bottom:1px solid var(--line); background:#09090c; }
+    .hero-card .row{ display:flex; align-items:center; justify-content:space-between; padding:12px 16px; }
+    .hero-card .row .left{ display:flex; align-items:center; gap:10px; font-weight:700; }
+    .pulse{ width:10px; height:10px; border-radius:999px; background: var(--success); box-shadow: 0 0 0 0 rgba(154,250,201,0.7); animation: pulse 1.5s infinite; }
+    @keyframes pulse{ 0%{ box-shadow: 0 0 0 0 rgba(154,250,201,0.8);} 70%{ box-shadow: 0 0 0 12px rgba(154,250,201,0);} 100%{ box-shadow: 0 0 0 0 rgba(154,250,201,0);} }
+
+    /* Feature row */
+    .features{ padding: 36px 0 8px; }
+    .feature-grid{ grid-template-columns: repeat(4, 1fr); }
+    .feature{ background: var(--card); border:1px solid var(--line); border-radius: var(--radius-lg); padding:18px; box-shadow: var(--shadow-1); }
+    .feature h4{ margin: 6px 0 4px; font-size: 16px; }
+    .feature p{ color: var(--muted); font-size: 14px; }
+
+    /* Video Gallery */
+    .section{ padding: 48px 0; }
+    .section h2{ font-family: "Space Grotesk"; font-size: clamp(26px, 4.5vw, 40px); margin: 0 0 10px; }
+    .section .sub{ color: var(--muted); margin-bottom: 18px; }
+    .video-grid{ grid-template-columns: repeat(3, 1fr); }
+    .card{ background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow:hidden; box-shadow: var(--shadow-1); display:flex; flex-direction:column; }
+    .thumb{ position:relative; aspect-ratio: 16/9; background:#0a0a0d; display:grid; place-items:center; }
+    .thumb button{ position:absolute; inset:auto auto 12px 12px; border:0; padding:8px 12px; border-radius:999px; font-weight:800; background: linear-gradient(135deg, var(--brand), var(--brand-2)); color:#0b0b0e; }
+    .thumb .badge{ position:absolute; top:10px; left:10px; background:rgba(255,255,255,0.06); border:1px solid var(--line); padding:6px 10px; border-radius:999px; font-size:12px; color:#cfd0d6; }
+    .card h3{ font-size:16px; padding:12px 14px 2px; margin:0; }
+    .meta{ color:var(--muted); font-size: 13px; padding: 0 14px 14px; }
+
+    /* Products */
+    .product-grid{ grid-template-columns: repeat(2, 1fr); }
+    .product{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0)); border:1px solid var(--line); border-radius: var(--radius-xl); overflow:hidden; box-shadow: var(--shadow-2); display:grid; grid-template-columns: 1fr 1fr; }
+    .p-img{ background:#0a0a0d; min-height: 360px; }
+    .p-body{ padding: 18px; }
+    .pill{ display:inline-flex; gap:8px; align-items:center; padding:8px 12px; border-radius:999px; background: rgba(140,240,255,0.09); color: var(--brand); border:1px solid rgba(140,240,255,0.35); font-size:12px; font-weight:800; letter-spacing:0.06em; text-transform: uppercase; }
+    .p-title{ font-family: "Space Grotesk"; font-size: 28px; margin: 10px 0 8px; }
+    .price{ font-weight:900; font-size: 22px; }
+    .swatches{ display:flex; gap:10px; margin: 12px 0 10px; }
+    .swatch{ width: 28px; height: 28px; border-radius:999px; border:2px solid var(--line); cursor:pointer; position:relative; }
+    .swatch.active{ outline:2px solid var(--brand); }
+    .options{ display:flex; gap:10px; margin-bottom:12px; }
+    select, input[type="number"], .btn{ appearance:none; background: #12121a; color: var(--text); border:1px solid var(--line); border-radius: 12px; padding:10px 12px; font-weight:700; }
+    .btn-primary{ background: linear-gradient(135deg, var(--brand), var(--brand-2)); color:#0b0b0e; border:0; }
+    .btn-ghost{ background: rgba(255,255,255,0.03); }
+
+    /* Lifestyle strip */
+    .strip{ display:grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    .strip .tile{ aspect-ratio: 1/1; background:#0a0a0d; border:1px solid var(--line); border-radius: 14px; }
+
+    /* Community CTA */
+    .cta-wrap{ background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0)); border:1px solid var(--line); border-radius: var(--radius-xl); padding: 26px; display:grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items:center; }
+    .cta-wrap form{ display:flex; gap: 10px; }
+    .cta-wrap input{ flex:1; padding: 12px 14px; border-radius: 12px; border:1px solid var(--line); background:#0f0f15; color:var(--text); font-weight:600; }
+
+    footer{ padding: 40px 0; color: var(--muted); border-top:1px solid var(--line); margin-top: 40px; }
+
+    /* Responsive */
+    @media (max-width: 1024px){
+      .hero-wrap{ grid-template-columns: 1fr; }
+      .feature-grid{ grid-template-columns: repeat(2, 1fr); }
+      .video-grid{ grid-template-columns: repeat(2, 1fr); }
+      .product{ grid-template-columns: 1fr; }
+      .p-img{ min-height: 260px; }
+      .product-grid{ grid-template-columns: 1fr; }
+      .cta-wrap{ grid-template-columns: 1fr; }
+      .strip{ grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 520px){
+      .navlinks{ display:none; }
+      .feature-grid{ grid-template-columns: 1fr; }
+      .video-grid{ grid-template-columns: 1fr; }
+      .strip{ grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <div class="logo">RH</div>
+        <div>
+          <strong>RobeHaus</strong><br>
+          <span style="color:var(--muted); font-size:12px;">Gaming × Robes</span>
+        </div>
+      </a>
+      <nav class="navlinks">
+        <a href="#content">Content</a>
+        <a href="#shop">Shop</a>
+        <a href="#community">Community</a>
+        <a class="cta" href="#shop">Shop Robes</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero container" id="top">
+    <div class="hero-wrap">
+      <div>
+        <div class="eyebrow">Play at peak comfort</div>
+        <h1>High-end robes for low-key gaming nights.</h1>
+        <p class="lead">Born as a lockdown joke, evolved into a lifestyle. RobeHaus is where cozy meets clutch: watch our latest clips, hang with the crew, and gear up with two robes built for life on the couch and on the sticks.</p>
+        <div class="herostats">
+          <span class="chip">Ultra-soft loop terry</span>
+          <span class="chip">Controller-friendly sleeves</span>
+          <span class="chip">Machine-washable</span>
+          <span class="chip">Unisex fit</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <!-- Replace the src with your hero video thumbnail or autoplaying muted clip -->
+        <video class="video-hero" src="" poster="https://images.unsplash.com/photo-1588459468347-8779f96b8d6a?q=80&w=1600&auto=format&fit=crop" controls></video>
+        <div class="row">
+          <div class="left"><span class="pulse"></span> Now playing: RobeHaus Weekly</div>
+          <div style="color:var(--muted)">02:41</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature highlights -->
+  <section class="features container">
+    <div class="grid feature-grid">
+      <div class="feature">
+        <div class="pill">Comfort</div>
+        <h4>Luxury, not precious</h4>
+        <p>Hotel-level softness that can take a spill. Toss it in the wash and queue the next round.</p>
+      </div>
+      <div class="feature">
+        <div class="pill" style="background:rgba(155,140,255,0.12); color:var(--brand-2); border-color:rgba(155,140,255,0.35);">Design</div>
+        <h4>Minimal silhouette</h4>
+        <p>Sleek lines and smart pockets. Looks good on camera and even better on your couch.</p>
+      </div>
+      <div class="feature">
+        <div class="pill">Culture</div>
+        <h4>Built with friends</h4>
+        <p>Started as a joke in 2020 and kept us close ever since. You’re invited.</p>
+      </div>
+      <div class="feature">
+        <div class="pill">Quality</div>
+        <h4>Responsibly made</h4>
+        <p>Durable fabrics, fair production, no weird stuff. Robes that last beyond the next patch.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content: Video Gallery -->
+  <section class="section container" id="content">
+    <h2>Latest Clips & Streams</h2>
+    <p class="sub">Drop into our channel. Watch highlights, cozy streams, and behind-the-scenes robe lore.</p>
+    <div class="grid video-grid">
+      <!-- Card 1 -->
+      <article class="card">
+        <div class="thumb">
+          <img alt="clip thumbnail" src="https://images.unsplash.com/photo-1600359752257-8d8d1df1c99a?q=80&w=1200&auto=format&fit=crop" style="width:100%; height:100%; object-fit:cover;"/>
+          <span class="badge">YouTube</span>
+          <button data-embed="https://www.youtube.com/embed/dQw4w9WgXcQ">Play</button>
+        </div>
+        <h3>Co-op chaos in comfort</h3>
+        <div class="meta">7:21 • Uploaded weekly</div>
+      </article>
+      <!-- Card 2 -->
+      <article class="card">
+        <div class="thumb">
+          <img alt="clip thumbnail" src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1200&auto=format&fit=crop" style="width:100%; height:100%; object-fit:cover;"/>
+          <span class="badge">Twitch VOD</span>
+          <button data-embed="https://player.twitch.tv/?video=v123456789&parent=example.com">Play</button>
+        </div>
+        <h3>Robe reviews + Q&A</h3>
+        <div class="meta">1:04:12 • Live on Fridays</div>
+      </article>
+      <!-- Card 3 -->
+      <article class="card">
+        <div class="thumb">
+          <img alt="clip thumbnail" src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1200&auto=format&fit=crop" style="width:100%; height:100%; object-fit:cover;"/>
+          <span class="badge">Shorts</span>
+          <button data-embed="https://www.youtube.com/embed/aqz-KE-bpKQ">Play</button>
+        </div>
+        <h3>Speedrun, but make it cozy</h3>
+        <div class="meta">0:58 • New daily</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Shop: Two Robes -->
+  <section class="section container" id="shop">
+    <h2>Shop the Robes</h2>
+    <p class="sub">Two silhouettes. Same obsession with comfort.</p>
+
+    <div class="grid product-grid">
+      <!-- Product A -->
+      <article class="product" data-product="comfort-classic">
+        <div class="p-img" style="background:url('https://images.unsplash.com/photo-1540573133985-87b6da6d54a9?q=80&w=1600&auto=format&fit=crop') center/cover;"></div>
+        <div class="p-body">
+          <span class="pill">The Classic</span>
+          <h3 class="p-title">Comfort Classic Robe</h3>
+          <div class="price">$129</div>
+          <p style="color:var(--muted)">Ultra-soft loop terry, relaxed fit, controller-friendly sleeves, interior phone pocket.</p>
+          <div class="swatches">
+            <div class="swatch active" data-color="Graphite" style="background:#2a2a35"></div>
+            <div class="swatch" data-color="Cloud" style="background:#cfd2da"></div>
+            <div class="swatch" data-color="Ocean" style="background:#244a66"></div>
+          </div>
+          <div class="options">
+            <select aria-label="Size">
+              <option value="">Size</option>
+              <option>XS/S</option>
+              <option>M/L</option>
+              <option>XL/XXL</option>
+            </select>
+            <input type="number" min="1" value="1" aria-label="Quantity" />
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" data-add> Add to Cart </button>
+            <button class="btn btn-ghost" data-buy> Buy Now </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product B -->
+      <article class="product" data-product="lux-knit">
+        <div class="p-img" style="background:url('https://images.unsplash.com/photo-1549877452-9c387954fbc6?q=80&w=1600&auto=format&fit=crop') center/cover;"></div>
+        <div class="p-body">
+          <span class="pill" style="background:rgba(155,140,255,0.12); color:var(--brand-2); border-color:rgba(155,140,255,0.35);">The Luxe</span>
+          <h3 class="p-title">Luxe Knit Robe</h3>
+          <div class="price">$169</div>
+          <p style="color:var(--muted)">Weighted knit, drapey silhouette, hidden zipper pocket, thermal but breathable.</p>
+          <div class="swatches">
+            <div class="swatch active" data-color="Onyx" style="background:#121218"></div>
+            <div class="swatch" data-color="Mocha" style="background:#5a4738"></div>
+            <div class="swatch" data-color="Mist" style="background:#9ea3a8"></div>
+          </div>
+          <div class="options">
+            <select aria-label="Size">
+              <option value="">Size</option>
+              <option>XS/S</option>
+              <option>M/L</option>
+              <option>XL/XXL</option>
+            </select>
+            <input type="number" min="1" value="1" aria-label="Quantity" />
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" data-add> Add to Cart </button>
+            <button class="btn btn-ghost" data-buy> Buy Now </button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Lifestyle image strip -->
+  <section class="section container">
+    <h2>Robe life, screenshot ready</h2>
+    <p class="sub">Send us your setups and fits — we’ll feature the best.</p>
+    <div class="strip">
+      <div class="tile" style="background:url('https://images.unsplash.com/photo-1527443154391-507e9dc6c5cc?q=80&w=800&auto=format&fit=crop') center/cover"></div>
+      <div class="tile" style="background:url('https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?q=80&w=800&auto=format&fit=crop') center/cover"></div>
+      <div class="tile" style="background:url('https://images.unsplash.com/photo-1603574670812-d24560880210?q=80&w=800&auto=format&fit=crop') center/cover"></div>
+      <div class="tile" style="background:url('https://images.unsplash.com/photo-1458642849426-cfb724f15ef7?q=80&w=800&auto=format&fit=crop') center/cover"></div>
+      <div class="tile" style="background:url('https://images.unsplash.com/photo-1516534775068-ba3e7458af70?q=80&w=800&auto=format&fit=crop') center/cover"></div>
+      <div class="tile" style="background:url('https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?q=80&w=800&auto=format&fit=crop') center/cover"></div>
+    </div>
+  </section>
+
+  <!-- Community CTA -->
+  <section class="section container" id="community">
+    <div class="cta-wrap">
+      <div>
+        <div class="eyebrow">Join the Haus</div>
+        <h2>Get drops, streams & cozy tips.</h2>
+        <p class="sub">We send very few emails — mostly when something fun is happening.</p>
+      </div>
+      <form onsubmit="event.preventDefault(); alert('Thanks for joining RobeHaus!');">
+        <input type="email" placeholder="you@haus.gg" required>
+        <button class="btn btn-primary" type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div class="logo" style="width:32px; height:32px;">RH</div>
+        <div>
+          <strong>RobeHaus</strong><br>
+          <span style="color:var(--muted); font-size:12px;">© <span id="year"></span> Cozy, together.</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:16px;">
+        <a href="#content" style="color:var(--muted); text-decoration:none;">Content</a>
+        <a href="#shop" style="color:var(--muted); text-decoration:none;">Shop</a>
+        <a href="#community" style="color:var(--muted); text-decoration:none;">Community</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox & basic cart simulation -->
+  <div id="lightbox" style="position:fixed; inset:0; display:none; place-items:center; background:rgba(0,0,0,0.75); z-index:100; padding:20px;">
+    <div style="width:min(100%, 960px); aspect-ratio:16/9; background:#000; border-radius:16px; overflow:hidden; position:relative;">
+      <iframe id="frame" width="100%" height="100%" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      <button id="close" aria-label="Close" style="position:absolute; top:10px; right:10px; border:0; background:#fff; color:#000; padding:8px 12px; border-radius:10px; font-weight:800; cursor:pointer;">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // Year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Video lightbox
+    document.querySelectorAll('.thumb button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const src = btn.getAttribute('data-embed');
+        const lb = document.getElementById('lightbox');
+        const frame = document.getElementById('frame');
+        frame.src = src;
+        lb.style.display = 'grid';
+      });
+    });
+    document.getElementById('close').addEventListener('click', () => {
+      const lb = document.getElementById('lightbox');
+      const frame = document.getElementById('frame');
+      frame.src = '';
+      lb.style.display = 'none';
+    });
+    document.getElementById('lightbox').addEventListener('click', (e) => {
+      if(e.target.id === 'lightbox'){
+        document.getElementById('close').click();
+      }
+    });
+
+    // Swatch toggle
+    document.querySelectorAll('.swatch').forEach(s => {
+      s.addEventListener('click', () => {
+        const group = s.parentElement.querySelectorAll('.swatch');
+        group.forEach(x => x.classList.remove('active'));
+        s.classList.add('active');
+      })
+    })
+
+    // Simple cart to demonstrate interaction (replace with Webflow Ecommerce or Shopify later)
+    const toasts = [];
+    function toast(msg){
+      const t = document.createElement('div');
+      t.textContent = msg; t.style.cssText = `position:fixed; bottom:${16 + (toasts.length*56)}px; right:16px; background:linear-gradient(135deg, var(--brand), var(--brand-2)); color:#0b0b0e; padding:12px 14px; border-radius:12px; font-weight:900; box-shadow:var(--shadow-2); z-index:200;`;
+      document.body.appendChild(t); toasts.push(t);
+      setTimeout(()=>{ t.style.opacity='0'; t.style.transition='opacity .4s'; setTimeout(()=>{ t.remove(); toasts.shift(); }, 400); }, 2200);
+    }
+
+    document.querySelectorAll('[data-add]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.product');
+        const title = card.querySelector('.p-title').textContent;
+        toast(`${title} added to cart`);
+      });
+    });
+
+    document.querySelectorAll('[data-buy]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.product');
+        const title = card.querySelector('.p-title').textContent;
+        toast(`Redirecting to checkout for ${title}…`);
+      });
+    });
+  </script>
+</body>
+</html>
